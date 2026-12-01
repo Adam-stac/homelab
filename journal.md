@@ -1,3 +1,19 @@
+##2026-12-01: Log parser from scratch
+
+**Did**
+
+- Built a failed-login parser. It reads an SSH `auth.log`, counts failed logins per IP, prints the top 10, exits with code 1 if the file is missing, and skips malformed lines.
+- Wrote a small command-line tool that labels IP addresses private, public or invalid, with exit codes a script can check.
+
+**Learned**
+
+- A validator should stop on the first bad item and say yes only after checking all of them. My first version only checked one part of the address.
+- String comparisons are case-sensitive, so one capital letter can silently break a check.
+
+**Next**
+
+- Give the log parser `--file` and `--top` options.
+
 ## 2026-11-29: Lab Phase 1 and 2
 
 **Did**
