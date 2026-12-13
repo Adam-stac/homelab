@@ -57,7 +57,7 @@ ssh_host_ed25519_key  ssh_host_ed25519_key.pub
 ssh_host_rsa_key  ssh_host_rsa_key.pub  ssh_import_id
 ```
 
-![01-before](evidence/01-before.png)
+![01-before](vm-build/01-before.png)
 
 **Broken.**
 
@@ -67,7 +67,7 @@ $ ls /etc/ssh
 ls: cannot access '/etc/ssh': No such file or directory
 ```
 
-![02-broken](evidence/02-broken.png)
+![02-broken](vm-build/02-broken.png)
 
 **Restore.**
 
@@ -78,7 +78,7 @@ ls: cannot access '/etc/ssh': No such file or directory
 
 **Restored.** `ls /etc/ssh` showed the same file list as before.
 
-![03-restored](evidence/03-restored.png)
+![03-restored](vm-build/03-restored.png)
 
 What the restore did: it discarded the differencing file that held everything since the snapshot, including the deletion. The disk went back to exactly how it was at 23:52.
 
@@ -91,7 +91,7 @@ Made a **full clone** named `test-ubuntu-clone` with the MAC address policy set 
 - A full clone copies the whole virtual disk. A linked clone shares the original's disk and depends on it.
 - New MAC addresses avoid two VMs presenting the same network card ID.
 
-![04-two-vms](evidence/04-two-vms.png)
+![04-two-vms](vm-build/04-two-vms.png)
 
 Observations:
 
@@ -103,7 +103,7 @@ Observations:
 sudo hostnamectl set-hostname test-ubuntu-clone
 ```
 
-![05-hostname-renamed](evidence/05-hostname-renamed.png)
+![05-hostname-renamed](vm-build/05-hostname-renamed.png)
 
 - The clone also has the **same SSH host keys** as the original, since they live in `/etc/ssh` on the disk. Two machines with one cryptographic identity is a real problem on a real network. It is why cloud and golden images regenerate host keys on first boot. I have not regenerated them on the clone yet.
 
