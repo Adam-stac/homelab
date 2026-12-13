@@ -1,4 +1,16 @@
-##2026-12-01: Log parser from scratch
+## 2026-12-13: Firewall and isolation lab
+
+**Did**
+- Built an OPNsense firewall between an attacker network and a targets network, and proved the isolation with five ping tests and Wireshark captures.
+
+**Learned**
+- Rules are checked top to bottom and anything that matches nothing is dropped, so a machine with no address yet (source 0.0.0.0) needs its own DHCP rule.
+- Firewall rules run before a request reaches the DHCP server, and the DHCP server only answers on the interfaces it is told to use.
+- Traffic between two networks goes through the gateway: the Ethernet destination is the firewall's MAC address, while the IP destination is the real target.
+
+Write-up and evidence: `docs/firewall-isolation-lab.md`
+
+## 2026-12-01: Log parser from scratch
 
 **Did**
 
